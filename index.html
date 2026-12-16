@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://residencial-oviedo.vercel.app/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0E1016">
+<meta name="theme-color" content="#0B0C10">
 <link rel="icon" type="image/png" href="/img/logo-ab.png">
 <link rel="preload" as="image" href="/img/anochecer.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -55,7 +55,71 @@ input,select,textarea{font:inherit}
 .plx{animation:plx linear both;animation-timeline:view()}
 }
 @media (max-width:720px){.hdr nav{display:none!important}}
-@media (prefers-reduced-motion: reduce){.kb,.up,.rv,.bar,.cue,.w,.marq,.wipe,.plx,.hdr,.prog{animation:none!important;opacity:1!important;transform:none!important;clip-path:none!important}}
+
+@property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
+@keyframes spin{to{--ang:360deg}}
+.glow{border:2px solid transparent!important;background:linear-gradient(#D42536,#D42536) padding-box,conic-gradient(from var(--ang),#EF3340,#FFB36B,#FFFFFF,#7FB2FF,#EF3340) border-box!important;box-shadow:0 0 28px rgba(239,51,64,.45);animation:spin 4s linear infinite}
+.stk{position:sticky;top:0;height:100vh;overflow:hidden}
+.reveal{background:linear-gradient(#F6F4F0,#F6F4F0) no-repeat 0 0/100% 100%,#4A4642;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.outline{color:transparent;-webkit-text-stroke:1.5px rgba(246,244,240,.55)}
+.fr{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cap{position:absolute;left:0;right:0;bottom:0}
+@keyframes heroS{to{transform:scale(.72);border-radius:28px;filter:brightness(.75)}}
+@keyframes slL{to{transform:translateX(-34vw);opacity:.15}}
+@keyframes slR{to{transform:translateX(34vw);opacity:.15}}
+@keyframes fadeOut{to{opacity:0;transform:translateY(-60px)}}
+@keyframes fill{from{background-size:0% 100%,auto}to{background-size:100% 100%,auto}}
+@keyframes fio{0%{opacity:0}15%{opacity:1}85%{opacity:1}100%{opacity:0}}
+@keyframes fiFirst{0%,85%{opacity:1}100%{opacity:0}}
+@keyframes fiLast{0%{opacity:0}15%,100%{opacity:1}}
+@keyframes zin{from{transform:scale(1.12)}to{transform:scale(1)}}
+@keyframes bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes drift{from{transform:translateX(10%)}to{transform:translateX(-60%)}}
+@keyframes driftR{from{transform:translateX(-60%)}to{transform:translateX(10%)}}
+@keyframes grow{from{clip-path:inset(24% 32% 24% 32% round 26px)}to{clip-path:inset(0 0 0 0 round 0)}}
+@keyframes growImg{from{transform:scale(1.25)}to{transform:scale(1)}}
+@keyframes late{0%,70%{opacity:0;transform:translateY(40px)}100%{opacity:1;transform:none}}
+@keyframes track{to{transform:translateX(calc(-100% + 100vw - 64px))}}
+@keyframes echo{from{transform:translateY(0);opacity:.0}to{transform:translateY(var(--dy));opacity:var(--op)}}
+@keyframes sweep{from{background-size:0% 100%}to{background-size:100% 100%}}
+.wm{background:linear-gradient(#EF3340,#EF3340) no-repeat 0 0/0% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:2px #EF3340}
+@supports (animation-timeline: view()){
+#inicio{height:200vh;view-timeline:--hero block}
+.h-img{animation:heroS linear both;animation-timeline:--hero;animation-range:contain 0% contain 100%}
+.h-l{animation:slL linear both;animation-timeline:--hero;animation-range:contain 0% contain 100%}
+.h-r{animation:slR linear both;animation-timeline:--hero;animation-range:contain 0% contain 100%}
+.h-copy{animation:fadeOut linear both;animation-timeline:--hero;animation-range:contain 0% contain 35%}
+.reveal{animation:fill linear both;animation-timeline:view();animation-range:entry 20% cover 60%}
+#obra{height:640vh;view-timeline:--seq block}
+#obra .fr,#obra .cap{opacity:0;animation:fio linear both;animation-timeline:--seq}
+#obra .fr.first,#obra .cap.first{animation-name:fiFirst}
+#obra .fr.last,#obra .cap.last{animation-name:fiLast}
+#obra .zi{animation:zin linear both;animation-timeline:--seq}
+#obra .sbar{transform-origin:left;animation:bar linear both;animation-timeline:--seq;animation-range:contain 0% contain 100%}
+#obra .dw{animation:drift linear both;animation-timeline:--seq;animation-range:contain 0% contain 100%}
+.exp{height:280vh;view-timeline:--exp block}
+.exp .g{animation:grow linear both;animation-timeline:--exp;animation-range:contain 0% contain 65%}
+.exp .gi{animation:growImg linear both;animation-timeline:--exp;animation-range:contain 0% contain 65%}
+.exp .d1{animation:drift linear both;animation-timeline:--exp;animation-range:contain 0% contain 100%}
+.exp .d2{animation:driftR linear both;animation-timeline:--exp;animation-range:contain 0% contain 100%}
+.exp .late{animation:late linear both;animation-timeline:--exp;animation-range:contain 0% contain 90%}
+.hg{height:340vh;view-timeline:--hg block}
+.hg .trk{animation:track linear both;animation-timeline:--hg;animation-range:contain 5% contain 95%}
+.wmsec{view-timeline:--wm block}
+.wm{animation:sweep linear both;animation-timeline:--wm;animation-range:entry 30% cover 55%}
+.echo{animation:echo linear both;animation-timeline:--wm;animation-range:entry 20% cover 60%}
+}
+@supports not (animation-timeline: view()){
+.stk{position:relative;height:auto;min-height:100vh}
+#obra .seqwrap{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;height:auto!important;aspect-ratio:auto!important}
+#obra .fr,#obra .cap{position:relative!important;opacity:1!important}
+.exp .g{clip-path:none}
+.hg .trk{flex-wrap:wrap!important;width:auto!important}
+.wm{background-size:100% 100%}
+}
+@media (max-width:720px){.h-big{font-size:21vw!important}.h-title{transform:translateY(-24vh)}.seqcopy{display:none!important}}
+
+@media (prefers-reduced-motion: reduce){.kb,.up,.rv,.bar,.cue,.w,.marq,.wipe,.plx,.hdr,.prog,.h-img,.h-l,.h-r,.h-copy,.reveal,.fr,.cap,.zi,.sbar,.dw,.g,.gi,.d1,.d2,.late,.trk,.wm,.echo{animation:none!important;opacity:1!important;transform:none!important;clip-path:none!important}}
 </style>
 <style>html{scroll-behavior:smooth}</style>
 </head>
@@ -80,26 +144,37 @@ input,select,textarea{font:inherit}
 <a href="#contacto" class="btn" style="background:#D42536;color:#FFFFFF;text-decoration:none;font-weight:600;font-size:15px;padding:13px 22px;border-radius:999px">Solicitar información</a>
 </div>
 </header>
-<section id="inicio" style="position:relative;min-height:780px;display:flex;flex-direction:column;background:#0E1016;overflow:hidden;color:#FFFFFF">
+<section id="inicio" style="position:relative;background:#0B0C10;color:#FFFFFF">
+<div class="stk" style="display:flex;align-items:center;justify-content:center">
+<div class="h-img" style="position:absolute;inset:0;overflow:hidden">
 <img class="kb" src="img/anochecer.jpg" alt="Render del edificio al anochecer en la calle Oviedo" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:35% 40%">
-<div style="position:absolute;inset:0;background:linear-gradient(90deg, rgba(10,12,18,.1) 0%, rgba(10,12,18,.5) 50%, rgba(10,12,18,.88) 100%)"></div>
-<div style="position:absolute;inset:0 0 auto 0;height:180px;background:linear-gradient(180deg, rgba(10,12,18,.7), rgba(10,12,18,0))"></div>
-<div style="position:relative;flex:1;display:flex;align-items:flex-end;max-width:1240px;width:100%;margin:0 auto;padding:140px 32px 88px;box-sizing:border-box">
-<div style="max-width:560px;margin-left:auto;display:flex;flex-direction:column;gap:24px">
+<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%, rgba(10,12,18,.15) 0%, rgba(10,12,18,.65) 75%)"></div>
+</div>
+<div aria-hidden="true" class="h-title" style="position:relative;display:flex;flex-direction:column;align-items:center;pointer-events:none;mix-blend-mode:screen">
+<div class="h-l h-big" style="font-family:Archivo,sans-serif;font-weight:800;font-size:15vw;line-height:.82;letter-spacing:-.04em;color:#FFFFFF;opacity:.92">RESIDENCIAL</div>
+<div class="h-r h-big outline" style="font-family:Archivo,sans-serif;font-weight:800;font-size:15vw;line-height:.82;letter-spacing:-.04em">OVIEDO</div>
+</div>
+<div class="h-copy" style="position:absolute;left:0;right:0;bottom:0;padding:0 32px 64px">
+<div style="max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:24px 48px;align-items:flex-end;justify-content:space-between">
+<div style="max-width:560px;display:flex;flex-direction:column;gap:16px">
 <div class="up" style="animation-delay:.2s;display:flex;align-items:center;gap:14px;font-size:13px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:#FFB3BA"><span aria-hidden="true" style="width:36px;height:2px;background:#EF3340"></span>Obra nueva · Torrero, Zaragoza</div>
-<h1 style="margin:0;font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(46px,6vw,84px);line-height:1.0;letter-spacing:-1.8px"><span class="w" style="animation-delay:0.35s">10</span> <span class="w" style="animation-delay:0.44s">viviendas</span> <span class="w" style="animation-delay:0.53s">en</span> <span class="w" style="animation-delay:0.62s">la</span> <span class="w" style="animation-delay:0.71s">calle</span> <span class="w" style="animation-delay:0.80s">Oviedo</span></h1>
-<p class="up" style="animation-delay:.65s;margin:0;font-size:19px;line-height:1.55;color:#E6E2DA">Un edificio compacto de planta baja y cuatro alturas, con viviendas pasantes de calle a patio, terrazas en fachada y celosías de madera.</p>
-<div class="up" style="animation-delay:.85s;display:flex;flex-wrap:wrap;gap:12px;padding-top:4px">
-<a href="#contacto" class="btn" style="background:#D42536;color:#FFFFFF;text-decoration:none;font-weight:600;font-size:16px;padding:16px 28px;border-radius:999px">Quiero información</a>
-<a href="#obra" style="border:1.5px solid rgba(255,255,255,.85);color:#FFFFFF;text-decoration:none;font-weight:600;font-size:16px;padding:15px 26px;border-radius:999px">Ver la transformación</a>
+<h1 class="up" style="animation-delay:.35s;margin:0;font-family:Archivo,sans-serif;font-weight:700;font-size:clamp(26px,2.6vw,38px);line-height:1.15">10 viviendas en la calle Oviedo, 48–50</h1>
+<p class="up" style="animation-delay:.5s;margin:0;font-size:17px;line-height:1.55;color:#E6E2DA">Planta baja y cuatro alturas, con viviendas pasantes, terrazas a la calle y celosías de madera.</p>
+</div>
+<div class="up" style="animation-delay:.7s;display:flex;flex-wrap:wrap;gap:12px">
+<a href="#contacto" class="btn glow" style="background:#D42536;color:#FFFFFF;text-decoration:none;font-weight:600;font-size:16px;padding:16px 28px;border-radius:999px">Quiero información</a>
+<a href="#obra" class="btn" style="border:1.5px solid rgba(255,255,255,.85);color:#FFFFFF;text-decoration:none;font-weight:600;font-size:16px;padding:15px 26px;border-radius:999px">Ver la transformación</a>
 </div>
 </div>
 </div>
-<a href="#obra" class="cue" aria-label="Bajar a la transformación" style="position:absolute;left:50%;bottom:22px;margin-left:-22px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:#FFFFFF">
-<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
-</a>
-<div style="position:absolute;left:20px;bottom:18px;font-size:12px;color:#CFCAC2">Render 3D orientativo</div>
+<div class="cue" aria-hidden="true" style="position:absolute;left:50%;top:calc(100vh - 54px);margin-left:-12px;color:#FFFFFF"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></div>
+</div>
 </section>
+
+<section aria-label="Presentación" style="background:#0B0C10;padding:160px 32px">
+<p style="max-width:1100px;margin:0 auto;font-family:Archivo,sans-serif;font-weight:700;font-size:clamp(30px,4.2vw,60px);line-height:1.12;letter-spacing:-.02em"><span class="reveal">Dos solares olvidados de Torrero se convierten en diez hogares con terraza, luz natural y madera. Un edificio sencillo, bien hecho, en una calle tranquila a diez minutos del centro.</span></p>
+</section>
+
 
 <section aria-label="Cifras" style="background:#FFFFFF;border-bottom:1px solid #E4DED3">
 <div style="max-width:1240px;margin:0 auto;padding:40px 32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px">
@@ -113,97 +188,137 @@ input,select,textarea{font:inherit}
 <div aria-hidden="true" style="overflow:hidden;background:#F6F4F0;border-bottom:1px solid #E4DED3;padding:22px 0">
 <div class="marq" style="display:inline-flex;white-space:nowrap;font-family:Archivo,sans-serif;font-weight:700;font-size:26px;letter-spacing:-.3px;color:#2B2926"><span style="display:inline-flex;align-items:center;gap:28px;padding-right:28px">Terrazas a la calle<span aria-hidden="true" style="width:8px;height:8px;border-radius:50%;background:#EF3340"></span></span><span style="display:inline-flex;align-items:center;gap:28px;padding-right:28px">Celosías de madera<span aria-hidden="true" style="width:8px;height:8px;border-radius:50%;background:#EF3340"></span></span><span style="display:inline-flex;align-items:center;gap:28px;padding-right:28px">Viviendas pasantes<span aria-hidden="true" style="width:8px;height:8px;border-radius:50%;background:#EF3340"></span></span><span style="display:inline-flex;align-items:center;gap:28px;padding-right:28px">Ascensor<span aria-hidden="true" style="width:8px;height:8px;border-radius:50%;background:#EF3340"></span></span><span style="display:inline-flex;align-items:center;gap:28px;padding-right:28px">Placas solares<span aria-hidden="true" style="width:8px;height:8px;border-radius:50%;background:#EF3340"></span></span><span style="display:inline-flex;align-items:center;gap:28px;padding-right:28px">Patios privados en planta baja<span aria-hidden="true" style="width:8px;height:8px;border-radius:50%;background:#EF3340"></span></span><span style="display:inline-flex;align-items:center;gap:28px;padding-right:28px">Torrero · Zaragoza<span aria-hidden="true" style="width:8px;height:8px;border-radius:50%;background:#EF3340"></span></span><span style="display:inline-flex;align-items:center;gap:28px;padding-right:28px">Terrazas a la calle<span aria-hidden="true" style="width:8px;height:8px;border-radius:50%;background:#EF3340"></span></span><span style="display:inline-flex;align-items:center;gap:28px;padding-right:28px">Celosías de madera<span aria-hidden="true" style="width:8px;height:8px;border-radius:50%;background:#EF3340"></span></span><span style="display:inline-flex;align-items:center;gap:28px;padding-right:28px">Viviendas pasantes<span aria-hidden="true" style="width:8px;height:8px;border-radius:50%;background:#EF3340"></span></span><span style="display:inline-flex;align-items:center;gap:28px;padding-right:28px">Ascensor<span aria-hidden="true" style="width:8px;height:8px;border-radius:50%;background:#EF3340"></span></span><span style="display:inline-flex;align-items:center;gap:28px;padding-right:28px">Placas solares<span aria-hidden="true" style="width:8px;height:8px;border-radius:50%;background:#EF3340"></span></span><span style="display:inline-flex;align-items:center;gap:28px;padding-right:28px">Patios privados en planta baja<span aria-hidden="true" style="width:8px;height:8px;border-radius:50%;background:#EF3340"></span></span><span style="display:inline-flex;align-items:center;gap:28px;padding-right:28px">Torrero · Zaragoza<span aria-hidden="true" style="width:8px;height:8px;border-radius:50%;background:#EF3340"></span></span></div>
 </div>
-<section id="obra" style="background:#0F0F10;color:#F6F4F0">
-<div style="max-width:1240px;margin:0 auto;padding:112px 32px;display:flex;flex-direction:column;gap:40px">
-<div class="rv" style="display:flex;flex-wrap:wrap;gap:20px 56px;align-items:flex-end">
-<div style="flex:1 1 440px;display:flex;flex-direction:column;gap:16px">
+<section id="obra" style="position:relative;background:#0F0F10;color:#F6F4F0">
+<div class="stk" style="display:flex;align-items:center">
+<div aria-hidden="true" class="dw outline" style="position:absolute;top:50%;left:0;margin-top:-9vw;white-space:nowrap;font-family:Archivo,sans-serif;font-weight:800;font-size:18vw;line-height:1;letter-spacing:-.04em;opacity:.35">HOY · OBRA · MAÑANA · HOY · OBRA</div>
+<div style="position:relative;max-width:1320px;width:100%;margin:0 auto;padding:96px 32px 40px;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:40px;align-items:center">
+<div class="seqcopy" style="flex:1 1 300px;display:flex;flex-direction:column;gap:28px;min-width:0">
 <div style="display:flex;align-items:center;gap:14px;font-size:13px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:#FF8A94"><span aria-hidden="true" style="width:36px;height:2px;background:#EF3340"></span>Así nace Residencial Oviedo</div>
-<h2 style="margin:0;font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(36px,4vw,56px);line-height:1.02;letter-spacing:-1px">Del solar en desuso al edificio terminado</h2>
+<div style="position:relative;min-height:230px">
+<div class="cap first" style="animation-range:contain 0.0% contain 19.7%;display:flex;flex-direction:column;gap:10px">
+<span style="font-size:13px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#FF8A94">01 · Calle Oviedo 48</span>
+<span style="font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(40px,4.6vw,72px);line-height:.95;letter-spacing:-.03em">Hoy</span>
+<span style="font-size:16px;line-height:1.5;color:#CFC9BF;max-width:340px">Fotografía actual de la parcela del número 48.</span>
 </div>
-<p style="flex:1 1 340px;margin:0;font-size:17px;line-height:1.6;color:#C9C3BA">Ocho fotogramas desde la misma esquina de la calle Oviedo. Se reproducen solos; también puedes pararlos o arrastrar la barra.</p>
+<div class="cap" style="animation-range:contain 13.7% contain 36.3%;display:flex;flex-direction:column;gap:10px">
+<span style="font-size:13px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#FF8A94">02 · Calle Oviedo 48</span>
+<span style="font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(40px,4.6vw,72px);line-height:.95;letter-spacing:-.03em">En obra</span>
+<span style="font-size:16px;line-height:1.5;color:#CFC9BF;max-width:340px">Andamio, malla y la lona de la promoción.</span>
 </div>
-<div class="rv seq" style="position:relative;width:100%;aspect-ratio:16 / 9;overflow:hidden;border-radius:12px;background:#1E1E1E">
-<img src="img/actual.jpg" alt="Estado actual: render 3D orientativo" data-fr="0" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:opacity 1.1s ease, transform 6s ease-out;opacity:1;transform:scale(1.04)">
-<img src="img/solar.jpg" alt="Solar preparado: render 3D orientativo" data-fr="1" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:opacity 1.1s ease, transform 6s ease-out;opacity:0;transform:scale(1)">
-<img src="img/cimentacion.jpg" alt="Arranca la estructura: render 3D orientativo" data-fr="2" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:opacity 1.1s ease, transform 6s ease-out;opacity:0;transform:scale(1)">
-<img src="img/estructura-p3.jpg" alt="Suben las plantas: render 3D orientativo" data-fr="3" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:opacity 1.1s ease, transform 6s ease-out;opacity:0;transform:scale(1)">
-<img src="img/estructura.jpg" alt="Estructura completa: render 3D orientativo" data-fr="4" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:opacity 1.1s ease, transform 6s ease-out;opacity:0;transform:scale(1)">
-<img src="img/fachada.jpg" alt="Llega la fachada: render 3D orientativo" data-fr="5" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:opacity 1.1s ease, transform 6s ease-out;opacity:0;transform:scale(1)">
-<img src="img/terminado.jpg" alt="Edificio terminado: render 3D orientativo" data-fr="6" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:opacity 1.1s ease, transform 6s ease-out;opacity:0;transform:scale(1)">
-<img src="img/anochecer.jpg" alt="Primera noche: render 3D orientativo" data-fr="7" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:opacity 1.1s ease, transform 6s ease-out;opacity:0;transform:scale(1)">
-
-<div style="position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(180deg, rgba(10,10,10,0), rgba(10,10,10,.82))"></div>
-<div style="position:absolute;left:28px;right:28px;bottom:24px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px">
-<div style="display:flex;flex-direction:column;gap:6px;max-width:560px">
-<span style="font-size:13px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#FF8A94" id="cur-step">01 · Hoy</span>
-<span style="font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(24px,2.6vw,36px);line-height:1.05" id="cur-name">Estado actual</span>
-<span style="font-size:15px;line-height:1.5;color:#DDD8CF" id="cur-text">Dos fincas con casas bajas de teja en desuso, cerradas a la calle por un muro.</span>
+<div class="cap" style="animation-range:contain 30.3% contain 53.0%;display:flex;flex-direction:column;gap:10px">
+<span style="font-size:13px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#FF8A94">03 · Calle Oviedo 48</span>
+<span style="font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(40px,4.6vw,72px);line-height:.95;letter-spacing:-.03em">Terminado</span>
+<span style="font-size:16px;line-height:1.5;color:#CFC9BF;max-width:340px">Planta baja con celosías de madera y terrazas a la calle.</span>
 </div>
-<button type="button" id="play" aria-label="Pausar la secuencia" style="width:52px;height:52px;border-radius:50%;border:1.5px solid rgba(255,255,255,.8);background:rgba(10,10,10,.35);color:#FFFFFF;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0">
-<span id="ic-pause" style="display:flex"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg></span>
-<span id="ic-play" style="display:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5l12 7-12 7z"></path></svg></span>
-</button>
+<div class="cap" style="animation-range:contain 47.0% contain 69.7%;display:flex;flex-direction:column;gap:10px">
+<span style="font-size:13px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#FF8A94">04 · Calle Oviedo 50</span>
+<span style="font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(40px,4.6vw,72px);line-height:.95;letter-spacing:-.03em">Hoy</span>
+<span style="font-size:16px;line-height:1.5;color:#CFC9BF;max-width:340px">Fotografía actual del número 50, con su muro y la hiedra.</span>
 </div>
-<div id="progress" style="position:absolute;left:0;top:0;height:3px;width:12.5%;background:#EF3340;transition:width 1s ease"></div>
+<div class="cap" style="animation-range:contain 63.7% contain 86.3%;display:flex;flex-direction:column;gap:10px">
+<span style="font-size:13px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#FF8A94">05 · Calle Oviedo 50</span>
+<span style="font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(40px,4.6vw,72px);line-height:.95;letter-spacing:-.03em">En obra</span>
+<span style="font-size:16px;line-height:1.5;color:#CFC9BF;max-width:340px">La valla y el andamio ocupan el frente durante la obra.</span>
 </div>
-<div style="display:flex;flex-direction:column;gap:14px">
-<input type="range" min="0" max="7" step="1" value="0" id="scrub" aria-label="Fotograma de la transformación" style="width:100%;accent-color:#EF3340;cursor:pointer">
-<div style="display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px">
-<button type="button" data-pick="0" aria-label="Estado actual" aria-pressed="true" style="padding:0;border-radius:6px;overflow:hidden;cursor:pointer;aspect-ratio:16 / 9;background:#1E1E1E;transition:opacity .4s, border-color .4s;opacity:1;border:2px solid #EF3340"><img src="img/actual.jpg" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></button>
-<button type="button" data-pick="1" aria-label="Solar preparado" aria-pressed="false" style="padding:0;border-radius:6px;overflow:hidden;cursor:pointer;aspect-ratio:16 / 9;background:#1E1E1E;transition:opacity .4s, border-color .4s;opacity:.55;border:2px solid transparent"><img src="img/solar.jpg" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></button>
-<button type="button" data-pick="2" aria-label="Arranca la estructura" aria-pressed="false" style="padding:0;border-radius:6px;overflow:hidden;cursor:pointer;aspect-ratio:16 / 9;background:#1E1E1E;transition:opacity .4s, border-color .4s;opacity:.55;border:2px solid transparent"><img src="img/cimentacion.jpg" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></button>
-<button type="button" data-pick="3" aria-label="Suben las plantas" aria-pressed="false" style="padding:0;border-radius:6px;overflow:hidden;cursor:pointer;aspect-ratio:16 / 9;background:#1E1E1E;transition:opacity .4s, border-color .4s;opacity:.55;border:2px solid transparent"><img src="img/estructura-p3.jpg" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></button>
-<button type="button" data-pick="4" aria-label="Estructura completa" aria-pressed="false" style="padding:0;border-radius:6px;overflow:hidden;cursor:pointer;aspect-ratio:16 / 9;background:#1E1E1E;transition:opacity .4s, border-color .4s;opacity:.55;border:2px solid transparent"><img src="img/estructura.jpg" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></button>
-<button type="button" data-pick="5" aria-label="Llega la fachada" aria-pressed="false" style="padding:0;border-radius:6px;overflow:hidden;cursor:pointer;aspect-ratio:16 / 9;background:#1E1E1E;transition:opacity .4s, border-color .4s;opacity:.55;border:2px solid transparent"><img src="img/fachada.jpg" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></button>
-<button type="button" data-pick="6" aria-label="Edificio terminado" aria-pressed="false" style="padding:0;border-radius:6px;overflow:hidden;cursor:pointer;aspect-ratio:16 / 9;background:#1E1E1E;transition:opacity .4s, border-color .4s;opacity:.55;border:2px solid transparent"><img src="img/terminado.jpg" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></button>
-<button type="button" data-pick="7" aria-label="Primera noche" aria-pressed="false" style="padding:0;border-radius:6px;overflow:hidden;cursor:pointer;aspect-ratio:16 / 9;background:#1E1E1E;transition:opacity .4s, border-color .4s;opacity:.55;border:2px solid transparent"><img src="img/anochecer.jpg" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></button>
-
+<div class="cap last" style="animation-range:contain 80.3% contain 100.0%;display:flex;flex-direction:column;gap:10px">
+<span style="font-size:13px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#FF8A94">06 · Calle Oviedo 50</span>
+<span style="font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(40px,4.6vw,72px);line-height:.95;letter-spacing:-.03em">Terminado</span>
+<span style="font-size:16px;line-height:1.5;color:#CFC9BF;max-width:340px">El portal y las viviendas de planta baja, ya en la calle.</span>
+</div>
+</div>
+<div style="font-size:13px;color:#8E887F">Desliza hacia abajo para avanzar. Fotografías reales de la calle y fotomontaje orientativo.</div>
+</div>
+<div class="seqwrap" style="flex:1.7 1 560px;min-width:0;position:relative;aspect-ratio:4 / 3;max-height:76vh;border-radius:14px;overflow:hidden;background:#1E1E1E;box-shadow:0 40px 120px rgba(0,0,0,.55)">
+<div class="zi" style="position:absolute;inset:0">
+<img class="fr first" src="img/foto-48-hoy.jpg" alt="Calle Oviedo 48, Hoy: fotografía actual" loading="eager" style="animation-range:contain 0.0% contain 19.7%">
+<img class="fr" src="img/foto-48-obra.jpg" alt="Calle Oviedo 48, En obra: fotomontaje orientativo" loading="eager" style="animation-range:contain 13.7% contain 36.3%">
+<img class="fr" src="img/foto-48-terminado.jpg" alt="Calle Oviedo 48, Terminado: fotomontaje orientativo" loading="lazy" style="animation-range:contain 30.3% contain 53.0%">
+<img class="fr" src="img/foto-50-hoy.jpg" alt="Calle Oviedo 50, Hoy: fotografía actual" loading="lazy" style="animation-range:contain 47.0% contain 69.7%">
+<img class="fr" src="img/foto-50-obra.jpg" alt="Calle Oviedo 50, En obra: fotomontaje orientativo" loading="lazy" style="animation-range:contain 63.7% contain 86.3%">
+<img class="fr last" src="img/foto-50-terminado.jpg" alt="Calle Oviedo 50, Terminado: fotomontaje orientativo" loading="lazy" style="animation-range:contain 80.3% contain 100.0%">
+</div>
+<div aria-hidden="true" style="position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.15)"><div class="sbar" style="height:100%;background:#EF3340;transform:scaleX(0)"></div></div>
 </div>
 </div>
 </div>
 </section>
+
 
 <section id="comparar" style="background:#161616;color:#F6F4F0">
 <div style="max-width:1240px;margin:0 auto;padding:0 32px 112px;display:flex;flex-direction:column;gap:32px">
 <div class="rv" style="display:flex;flex-wrap:wrap;gap:12px 56px;align-items:flex-end;padding-top:96px;border-top:1px solid #2C2A28">
 <h2 style="flex:1 1 440px;margin:0;font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(30px,3.2vw,44px);line-height:1.05;letter-spacing:-.6px">Antes y después, en la misma calle</h2>
-<p style="flex:1 1 340px;margin:0;font-size:17px;line-height:1.6;color:#C9C3BA">Arrastra la línea para comparar el estado actual con el edificio terminado.</p>
+<div style="flex:1 1 340px;display:flex;flex-direction:column;gap:14px"><p style="margin:0;font-size:17px;line-height:1.6;color:#C9C3BA">Fotografía real de la calle y fotomontaje del edificio terminado, desde el mismo punto. Arrastra la línea para comparar.</p>
+<div role="group" aria-label="Elegir vista" style="display:flex;gap:8px"><button type="button" data-view="0" aria-pressed="true" class="fl" style="min-height:44px;padding:10px 18px;border-radius:999px;cursor:pointer;font-family:Inter,sans-serif;font-size:14px;font-weight:600;background:#D42536;color:#FFFFFF;border:1.5px solid #D42536">Vista nº 48</button><button type="button" data-view="1" aria-pressed="false" class="fl" style="min-height:44px;padding:10px 18px;border-radius:999px;cursor:pointer;font-family:Inter,sans-serif;font-size:14px;font-weight:600;background:transparent;color:#F6F4F0;border:1.5px solid #4A4642">Vista nº 50</button></div></div>
 </div>
-<div class="rv" style="position:relative;width:100%;aspect-ratio:16 / 9;overflow:hidden;border-radius:12px;background:#2A2826">
-<img src="img/terminado.jpg" alt="Render del edificio terminado en la calle Oviedo" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">
-<img src="img/actual.jpg" alt="Reconstrucción 3D del estado actual de las parcelas" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;clip-path:inset(0 50% 0 0)" id="before-img">
+<div class="rv" style="position:relative;width:100%;aspect-ratio:4 / 3;overflow:hidden;border-radius:12px;background:#2A2826">
+<img src="img/foto-48-terminado.jpg" id="cmp-after" alt="Fotomontaje del edificio terminado en la calle Oviedo" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">
+<img src="img/foto-48-hoy.jpg" id="cmp-before" alt="Fotografía actual de la calle Oviedo" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;clip-path:inset(0 50% 0 0)" data-clip="1">
 <div aria-hidden="true" style="position:absolute;top:0;bottom:0;left:50%;width:3px;margin-left:-1.5px;background:#FFFFFF;box-shadow:0 0 14px rgba(0,0,0,.45)"></div>
 <div aria-hidden="true" style="position:absolute;top:50%;left:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 22px rgba(0,0,0,.35)">
 <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#D42536" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6"></path><path d="M15 6l6 6-6 6"></path></svg>
 </div>
-<div style="position:absolute;left:16px;top:16px;background:rgba(14,14,14,.72);color:#FFFFFF;font-size:13px;font-weight:600;letter-spacing:1px;text-transform:uppercase;padding:8px 12px;border-radius:4px">Hoy</div>
-<div style="position:absolute;right:16px;top:16px;background:#D42536;color:#FFFFFF;font-size:13px;font-weight:600;letter-spacing:1px;text-transform:uppercase;padding:8px 12px;border-radius:4px">Residencial Oviedo</div>
+<div style="position:absolute;left:16px;top:16px;background:rgba(14,14,14,.72);color:#FFFFFF;font-size:13px;font-weight:600;letter-spacing:1px;text-transform:uppercase;padding:8px 12px;border-radius:4px">Hoy · foto real</div>
+<div style="position:absolute;right:16px;top:16px;background:#D42536;color:#FFFFFF;font-size:13px;font-weight:600;letter-spacing:1px;text-transform:uppercase;padding:8px 12px;border-radius:4px">Terminado · fotomontaje</div>
 <input type="range" min="0" max="100" step="1" value="50" id="compare" aria-label="Comparar el estado actual con el edificio terminado" style="position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize">
 </div>
 <div style="display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between">
 <a href="https://www.google.com/maps/@41.6260419,-0.8801398,3a,75y,169.87h,90t/data=!3m4!1e1!3m2!1sgHb7r8Y-Ee72N2uvudWMmQ!2e0" target="_blank" rel="noopener" class="btn" style="display:inline-flex;align-items:center;gap:10px;border:1.5px solid #4A4642;color:#F6F4F0;text-decoration:none;font-weight:600;font-size:15px;padding:13px 22px;border-radius:999px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Ver la calle hoy en Google Street View</a>
-<p style="flex:1 1 420px;margin:0;font-size:12px;line-height:1.5;color:#8E887F">Renders 3D orientativos. El estado actual está reconstruido a partir de imágenes de la calle de 2019; el edificio y su entorno son una simulación no contractual.</p>
+<p style="flex:1 1 420px;margin:0;font-size:12px;line-height:1.5;color:#8E887F">Fotografías actuales de la calle con el edificio integrado por fotomontaje. Imágenes orientativas y no contractuales.</p>
 </div>
 </div>
 </section>
 
-<section id="proyecto" style="max-width:1240px;margin:0 auto;padding:112px 32px;display:flex;flex-wrap:wrap;gap:56px;align-items:center">
-<div class="rv" style="flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:20px">
-<div style="display:flex;align-items:center;gap:14px;font-size:13px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:#C8202F"><span aria-hidden="true" style="width:36px;height:2px;background:#EF3340"></span>El proyecto</div>
-<h2 style="margin:0;font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(34px,3.6vw,48px);line-height:1.05;letter-spacing:-.8px">Arquitectura sencilla, pensada para vivirla</h2>
-<p style="margin:0;font-size:17px;line-height:1.65;color:#3B3833">Dos parcelas contiguas de la calle Oviedo se unen en un solo solar de 303 m². Sobre él, un volumen blanco con una retícula de forjados y pilastras ordena las terrazas, y la madera aporta calidez y privacidad.</p>
-<ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px;font-size:16px;line-height:1.45">
-<li style="display:flex;gap:12px"><span aria-hidden="true" style="flex-shrink:0;width:8px;height:8px;margin-top:8px;background:#EF3340;border-radius:2px"></span>Viviendas pasantes con ventilación cruzada, de la calle al patio de manzana.</li>
-<li style="display:flex;gap:12px"><span aria-hidden="true" style="flex-shrink:0;width:8px;height:8px;margin-top:8px;background:#EF3340;border-radius:2px"></span>Terrazas corridas con barandilla de vidrio en todas las plantas.</li>
-<li style="display:flex;gap:12px"><span aria-hidden="true" style="flex-shrink:0;width:8px;height:8px;margin-top:8px;background:#EF3340;border-radius:2px"></span>Celosías correderas de madera para controlar sol y vistas.</li>
-<li style="display:flex;gap:12px"><span aria-hidden="true" style="flex-shrink:0;width:8px;height:8px;margin-top:8px;background:#EF3340;border-radius:2px"></span>Núcleo central de escalera y ascensor, y placas solares en cubierta.</li>
-</ul>
+<section id="proyecto" class="exp" aria-label="La arquitectura" style="position:relative;background:#F6F4F0;color:#161616">
+<div class="stk">
+<div aria-hidden="true" style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:2vh;overflow:hidden">
+<div class="d1" style="white-space:nowrap;font-family:Archivo,sans-serif;font-weight:800;font-size:13vw;line-height:.9;letter-spacing:-.04em;color:#161616">LUZ · MADERA · TERRAZAS · LUZ</div>
+<div class="d2" style="white-space:nowrap;font-family:Archivo,sans-serif;font-weight:800;font-size:13vw;line-height:.9;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px #161616">VIVIR · TORRERO · VIVIR · TORRERO</div>
 </div>
-<figure class="rv" style="flex:1.3 1 460px;min-width:0;margin:0;display:flex;flex-direction:column;gap:10px">
-<div class="zoom wipe" style="border-radius:10px;overflow:hidden"><img class="plx" src="img/terminado.jpg" alt="Render del edificio desde la calle Oviedo a última hora de la tarde" style="width:100%;aspect-ratio:4 / 3;object-fit:cover;object-position:30% 40%;display:block"></div>
-<figcaption style="font-size:13px;color:#6A655D">Vista desde la calle Oviedo. Render 3D orientativo.</figcaption>
-</figure>
+<div class="g" style="position:absolute;inset:0;overflow:hidden">
+<img class="gi" src="img/terminado.jpg" alt="Render del edificio terminado desde la calle Oviedo" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:35% 45%">
+<div style="position:absolute;inset:0;background:linear-gradient(180deg, rgba(10,10,10,0) 45%, rgba(10,10,10,.75) 100%)"></div>
+<div class="late" style="position:absolute;left:0;right:0;bottom:0;padding:0 32px 72px;color:#FFFFFF">
+<div style="max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:20px 56px;align-items:flex-end;justify-content:space-between">
+<h2 style="margin:0;max-width:640px;font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(36px,4.4vw,64px);line-height:1;letter-spacing:-.02em">Arquitectura sencilla, pensada para vivirla</h2>
+<p style="margin:0;max-width:420px;font-size:17px;line-height:1.6;color:#E6E2DA">Un volumen blanco con una retícula de forjados ordena las terrazas, y las celosías de madera dan calidez y privacidad.</p>
+</div>
+</div>
+</div>
+</div>
 </section>
+
+<section class="hg" aria-label="Galería" style="position:relative;background:#161616;color:#F6F4F0">
+<div class="stk" style="display:flex;flex-direction:column;justify-content:center;gap:36px">
+<div style="max-width:1240px;width:100%;margin:0 auto;padding:0 32px;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:12px 40px;align-items:flex-end;justify-content:space-between">
+<h2 style="margin:0;font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(34px,4vw,56px);line-height:1;letter-spacing:-.02em">El edificio, de cerca</h2>
+<span style="font-size:15px;color:#B9B3A8">Renders 3D orientativos · sigue bajando</span>
+</div>
+<div class="trk" style="display:flex;gap:32px;padding:0 32px;width:max-content">
+<figure class="lift" style="margin:0;flex:0 0 auto;width:min(62vw,760px);display:flex;flex-direction:column;gap:14px">
+<div style="border-radius:14px;overflow:hidden;aspect-ratio:16 / 10;background:#2A2826"><img src="img/frontal.jpg" alt="Fachada: render 3D orientativo" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+<figcaption style="display:flex;justify-content:space-between;gap:16px;align-items:baseline"><span style="font-family:Archivo,sans-serif;font-weight:800;font-size:28px">Fachada</span><span style="font-size:15px;color:#B9B3A8">Cinco plantas a la calle Oviedo</span></figcaption>
+</figure>
+<figure class="lift" style="margin:0;flex:0 0 auto;width:min(62vw,760px);display:flex;flex-direction:column;gap:14px">
+<div style="border-radius:14px;overflow:hidden;aspect-ratio:16 / 10;background:#2A2826"><img src="img/aerea-final.jpg" alt="En su manzana: render 3D orientativo" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+<figcaption style="display:flex;justify-content:space-between;gap:16px;align-items:baseline"><span style="font-family:Archivo,sans-serif;font-weight:800;font-size:28px">En su manzana</span><span style="font-size:15px;color:#B9B3A8">Vista aérea del conjunto</span></figcaption>
+</figure>
+<figure class="lift" style="margin:0;flex:0 0 auto;width:min(62vw,760px);display:flex;flex-direction:column;gap:14px">
+<div style="border-radius:14px;overflow:hidden;aspect-ratio:16 / 10;background:#2A2826"><img src="img/anochecer.jpg" alt="Al anochecer: render 3D orientativo" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+<figcaption style="display:flex;justify-content:space-between;gap:16px;align-items:baseline"><span style="font-family:Archivo,sans-serif;font-weight:800;font-size:28px">Al anochecer</span><span style="font-size:15px;color:#B9B3A8">Luz cálida en cada terraza</span></figcaption>
+</figure>
+<figure class="lift" style="margin:0;flex:0 0 auto;width:min(62vw,760px);display:flex;flex-direction:column;gap:14px">
+<div style="border-radius:14px;overflow:hidden;aspect-ratio:16 / 10;background:#2A2826"><img src="img/fachada.jpg" alt="La obra: render 3D orientativo" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+<figcaption style="display:flex;justify-content:space-between;gap:16px;align-items:baseline"><span style="font-family:Archivo,sans-serif;font-weight:800;font-size:28px">La obra</span><span style="font-size:15px;color:#B9B3A8">Estructura y primeras fachadas</span></figcaption>
+</figure>
+<figure class="lift" style="margin:0;flex:0 0 auto;width:min(62vw,760px);display:flex;flex-direction:column;gap:14px">
+<div style="border-radius:14px;overflow:hidden;aspect-ratio:16 / 10;background:#2A2826"><img src="img/solar.jpg" alt="El punto de partida: render 3D orientativo" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+<figcaption style="display:flex;justify-content:space-between;gap:16px;align-items:baseline"><span style="font-family:Archivo,sans-serif;font-weight:800;font-size:28px">El punto de partida</span><span style="font-size:15px;color:#B9B3A8">Solar vallado de 303 m²</span></figcaption>
+</figure>
+</div>
+</div>
+</section>
+
 
 <section id="viviendas" style="background:#ECE7DE">
 <div style="max-width:1240px;margin:0 auto;padding:112px 32px;display:flex;flex-direction:column;gap:48px">
@@ -309,6 +424,16 @@ input,select,textarea{font:inherit}
 </div>
 </section>
 
+<section class="wmsec" aria-label="Residencial Oviedo" style="position:relative;background:#0B0C10;color:#F6F4F0;padding:140px 32px 120px;overflow:hidden">
+<div style="position:relative;max-width:1400px;margin:0 auto;text-align:center">
+<div aria-hidden="true" class="echo" style="--dy:-0.55em;--op:.22;position:absolute;left:0;right:0;top:0;font-family:Archivo,sans-serif;font-weight:800;font-size:20vw;line-height:.85;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px #EF3340">OVIEDO</div>
+<div aria-hidden="true" class="echo" style="--dy:-1.1em;--op:.1;position:absolute;left:0;right:0;top:0;font-family:Archivo,sans-serif;font-weight:800;font-size:20vw;line-height:.85;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px #EF3340">OVIEDO</div>
+<div class="wm" style="position:relative;font-family:Archivo,sans-serif;font-weight:800;font-size:20vw;line-height:.85;letter-spacing:-.05em">OVIEDO</div>
+<p style="margin:40px auto 0;max-width:620px;font-size:18px;line-height:1.6;color:#CFC9BF">Diez viviendas. Una calle de siempre. Pide información antes de que salgan a la venta.</p>
+<a href="#contacto" class="btn glow" style="display:inline-block;margin-top:28px;background:#D42536;color:#FFFFFF;text-decoration:none;font-weight:600;font-size:17px;padding:18px 32px;border-radius:999px">Quiero información</a>
+</div>
+</section>
+
 <section id="contacto" style="max-width:1240px;margin:0 auto;padding:112px 32px;display:flex;flex-wrap:wrap;gap:56px">
 <div class="rv" style="flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:20px">
 <div style="display:flex;align-items:center;gap:14px;font-size:13px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:#C8202F"><span aria-hidden="true" style="width:36px;height:2px;background:#EF3340"></span>Contacto</div>
@@ -350,35 +475,24 @@ input,select,textarea{font:inherit}
 </div>
 <script>
 (function(){
-var F=[["01 · Hoy", "Estado actual", "Dos fincas con casas bajas de teja en desuso, cerradas a la calle por un muro."], ["02 · Solar", "Solar preparado", "Demolición y limpieza: un único solar de 303 m², vallado con la lona de la promoción."], ["03 · Cimentación", "Arranca la estructura", "Pilares de planta baja y primer forjado, con la grúa ya montada."], ["04 · Estructura", "Suben las plantas", "El hormigón alcanza la tercera planta."], ["05 · Estructura", "Estructura completa", "Planta baja y cuatro alturas: el volumen del edificio ya se lee en la calle."], ["06 · Fachada", "Llega la fachada", "Las primeras plantas estrenan carpinterías, terrazas y celosías de madera."], ["07 · Entrega", "Edificio terminado", "10 viviendas listas para entrar a vivir."], ["08 · Hogar", "Primera noche", "Las luces encendidas: la calle Oviedo gana diez hogares."]];
-var f=0,playing=true,imgs=document.querySelectorAll('[data-fr]'),th=document.querySelectorAll('[data-pick]');
-var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 function $(id){return document.getElementById(id);}
-function show(i){f=i;
- imgs.forEach(function(im,k){im.style.opacity=k===i?1:0;im.style.transform='scale('+(k===i?1.04:1)+')';});
- th.forEach(function(b,k){b.setAttribute('aria-pressed',k===i);b.style.opacity=k===i?1:.55;b.style.borderColor=k===i?'#EF3340':'transparent';});
- $('cur-step').textContent=F[i][0];$('cur-name').textContent=F[i][1];$('cur-text').textContent=F[i][2];
- $('progress').style.width=((i+1)/8*100)+'%';$('scrub').value=i;}
-function setPlay(p){playing=p;$('ic-pause').style.display=p?'flex':'none';$('ic-play').style.display=p?'none':'flex';
- $('play').setAttribute('aria-label',p?'Pausar la secuencia':'Reproducir la secuencia');}
-if(reduce)setPlay(false);
-setInterval(function(){if(playing&&!document.hidden)show((f+1)%8);},2800);
-$('play').addEventListener('click',function(){setPlay(!playing);});
-$('scrub').addEventListener('input',function(e){setPlay(false);show(+e.target.value);});
-th.forEach(function(b){b.addEventListener('click',function(){setPlay(false);show(+b.dataset.pick);});});
-var cmp=$('compare'),bi=$('before-img'),hs=cmp.parentNode.querySelectorAll(':scope > [aria-hidden="true"]');
+var V=[["img/foto-48-hoy.jpg","img/foto-48-terminado.jpg"],["img/foto-50-hoy.jpg","img/foto-50-terminado.jpg"]];
+var cmp=$('compare'),bi=$('cmp-before'),ai=$('cmp-after'),hs=cmp.parentNode.querySelectorAll(':scope > [aria-hidden="true"]');
 cmp.addEventListener('input',function(){var p=+cmp.value;bi.style.clipPath='inset(0 '+(100-p)+'% 0 0)';hs.forEach(function(h){h.style.left=p+'%';});});
-var form=$('form'),send=$('send');
-function v(n){return (form.elements[n]&&form.elements[n].value)||'';}
-function mail(){send.href='mailto:info@adrianbotiza.es?subject='+encodeURIComponent('Residencial Oviedo · '+v('interes'))+'&body='+encodeURIComponent('Nombre: '+v('nombre')+'\nTeléfono: '+v('telefono')+'\nEmail: '+v('email')+'\nMe interesa: '+v('interes')+'\n\n'+v('mensaje'));}
-form.addEventListener('input',mail);form.addEventListener('change',mail);
-form.addEventListener('submit',function(e){e.preventDefault();mail();location.href=send.href;});mail();
+var vb=document.querySelectorAll('[data-view]');
+vb.forEach(function(b){b.addEventListener('click',function(){var v=+b.dataset.view;bi.src=V[v][0];ai.src=V[v][1];
+ vb.forEach(function(o){var on=o===b;o.setAttribute('aria-pressed',on);o.style.background=on?'#D42536':'transparent';o.style.color=on?'#FFFFFF':'#F6F4F0';o.style.borderColor=on?'#D42536':'#4A4642';});});});
 var FL=[["Viviendas 4A y 4B", "3 dormitorios, 2 baños · ≈100 m² construidos", "Terraza corrida a la calle y las mejores vistas del edificio."], ["Viviendas 3A y 3B", "3 dormitorios, 2 baños · ≈100 m² construidos", "Terraza a la calle y ventilación cruzada."], ["Viviendas 2A y 2B", "3 dormitorios, 2 baños · ≈100 m² construidos", "Terraza a la calle y ventilación cruzada."], ["Viviendas 1A y 1B", "3 dormitorios, 2 baños · ≈100 m² construidos", "Terraza a la calle y ventilación cruzada."], ["Bajos A y B", "2 dormitorios · ≈85 m² construidos", "Patio privado y acceso a pie de calle, sin escaleras."]],bands=document.querySelectorAll('[data-fl]'),fls=document.querySelectorAll('[data-fll]');
 function pick(i){bands.forEach(function(b,k){var on=k===i;b.setAttribute('aria-pressed',on);b.style.background=on?'rgba(239,51,64,.28)':'transparent';b.style.borderColor=on?'#EF3340':'transparent';b.style.boxShadow=on?'0 0 0 9999px rgba(10,10,10,.25)':'none';});
  fls.forEach(function(b,k){var on=k===i;b.setAttribute('aria-pressed',on);b.style.background=on?'#D42536':'transparent';b.style.color=on?'#FFFFFF':'#F6F4F0';b.style.borderColor=on?'#D42536':'#3A3734';});
  $('fl-units').textContent=FL[i][0];$('fl-type').textContent=FL[i][1];$('fl-extra').textContent=FL[i][2];}
 bands.forEach(function(b){b.addEventListener('click',function(){pick(+b.dataset.fl);});b.addEventListener('mouseenter',function(){pick(+b.dataset.fl);});});
 fls.forEach(function(b){b.addEventListener('click',function(){pick(+b.dataset.fll);});});
+var form=$('form'),send=$('send');
+function v(n){return (form.elements[n]&&form.elements[n].value)||'';}
+function mail(){send.href='mailto:info@adrianbotiza.es?subject='+encodeURIComponent('Residencial Oviedo · '+v('interes'))+'&body='+encodeURIComponent('Nombre: '+v('nombre')+'\nTeléfono: '+v('telefono')+'\nEmail: '+v('email')+'\nMe interesa: '+v('interes')+'\n\n'+v('mensaje'));}
+form.addEventListener('input',mail);form.addEventListener('change',mail);
+form.addEventListener('submit',function(e){e.preventDefault();mail();location.href=send.href;});mail();
 })();
 </script>
 </body>
